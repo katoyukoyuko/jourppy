@@ -18,8 +18,8 @@ export default function Landing() {
             </div>
             <div className="flex items-center space-x-4">
               <LanguageSelector />
-              <Button 
-                onClick={() => window.location.href = "/api/login"}
+              <Button
+                onClick={() => window.location.href = "/login"}
                 className="bg-primary hover:bg-primary/90"
                 data-testid="button-login"
               >
@@ -39,9 +39,9 @@ export default function Landing() {
           <p className="text-xl text-neutral-600 mb-8 max-w-3xl mx-auto">
             {t('landing.subtitle')}
           </p>
-          <Button 
+          <Button
             size="lg"
-            onClick={() => window.location.href = "/api/login"}
+            onClick={() => window.location.href = "/login"}
             className="bg-primary hover:bg-primary/90 text-lg px-8 py-4"
             data-testid="button-get-started"
           >
@@ -131,10 +131,10 @@ export default function Landing() {
             <p className="text-xl mb-8 opacity-90">
               {t('landing.cta.subtitle')}
             </p>
-            <Button 
+            <Button
               size="lg"
               variant="secondary"
-              onClick={() => window.location.href = "/api/login"}
+              onClick={() => window.location.href = "/login"}
               className="bg-white text-primary hover:bg-white/90 text-lg px-8 py-4"
               data-testid="button-cta-start"
             >

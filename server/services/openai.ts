@@ -4,9 +4,13 @@ import { calculateTravelTimeBetweenLocations, calculateTravelTimeBetweenLocation
 
 // Using GPT-4o-mini by default for cost efficiency (17x cheaper than GPT-4o)
 // Can be overridden with OPENAI_MODEL environment variable
-const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_KEY || process.env.API_KEY 
-});
+const apiKey = process.env.OPENAI_API_KEY || process.env.OPENAI_KEY || process.env.API_KEY;
+
+if (!apiKey) {
+  console.warn('OpenAI API key not found. Itinerary optimization will not work.');
+}
+
+const openai = apiKey ? new OpenAI({ apiKey }) : null;
 
 interface FixedScheduleItem {
   name: string;
@@ -72,7 +76,7 @@ interface OptimizedItinerary {
 
 class OpenAIService {
   async optimizeItinerary(input: OptimizationInput): Promise<OptimizedItinerary> {
-    if (!openai.apiKey) {
+    if (!openai) {
       throw new Error('OpenAI API key not configured');
     }
 

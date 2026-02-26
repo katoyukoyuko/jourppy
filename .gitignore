@@ -15,6 +15,7 @@ attached_assets/
 # Local configuration
 .local/
 .config/
+.env
 
 # Replit specific files
 .replit

@@ -16,6 +16,16 @@ export default function Navigation() {
     return (first + last).toUpperCase() || 'U';
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      // Redirect to landing page after logout
+      window.location.href = '/';
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+  };
+
   return (
     <nav className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,9 +72,12 @@ export default function Navigation() {
                 <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                   {t('nav.profile')}
                 </a>
-                <a href="/api/logout" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                <button
+                  onClick={handleLogout}
+                  className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
                   {t('nav.logout')}
-                </a>
+                </button>
               </div>
             </div>
           </div>
