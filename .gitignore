@@ -1,0 +1,24 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Attached assets and screenshots
+attached_assets/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Local configuration
+.local/
+.config/
+
+# Replit specific files
+.replit
+replit.md
+
+# Temporary files
+gpt
